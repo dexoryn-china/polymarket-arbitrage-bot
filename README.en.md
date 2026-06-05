@@ -5,7 +5,7 @@ Autonomous trading agent for Polymarket prediction markets. Discovers markets, r
 Paper trading by default. Three safety gates must be unlocked for live orders.
 
 > **Need help or an updated version?**  
-> **Telegram:** [t.me/dexoryn777](https://t.me/dexoryn777)
+> **Telegram:** [t.me/dexoryn](https://t.me/dexoryn)
 
 [中文 README](README.md)
 
@@ -201,7 +201,7 @@ make dashboard
 
 Open **http://localhost:2345**.
 
-**Help:** Telegram [@dexoryn777](https://t.me/dexoryn777)
+**Help:** Telegram [@dexoryn](https://t.me/dexoryn)
 
 ---
 
@@ -268,11 +268,13 @@ make format
 
 **Dexoryn Labs** — Polymarket AI trading automation
 
-- **Telegram:** [@dexoryn777](https://t.me/dexoryn777) (fastest response)
+- **Telegram:** [@dexoryn](https://t.me/dexoryn) (fastest response)
 - **WeChat:** scan to add **DexorynWe**
 
 <p align="center">
-  <img src="wechat.png" alt="WeChat QR code — scan to add DexorynWe as a friend" width="280"/>
+  <img src="dexoryn_tg.jpg" alt="Telegram QR code — scan to add @dexoryn" height="280"/>
+  &nbsp;&nbsp;
+  <img src="dexoryn_wechat.png" alt="WeChat QR code — scan to add DexorynWe as a friend" height="280"/>
 </p>
 
 ---
@@ -289,6 +291,6 @@ Trading on Polymarket involves **significant risk of loss**. Dexoryn is not resp
 
 ---
 
-If this project helps you, consider starring the repo or opening an issue/PR. Questions: Telegram [@dexoryn777](https://t.me/dexoryn777).
+If this project helps you, consider starring the repo or opening an issue/PR. Questions: Telegram [@dexoryn](https://t.me/dexoryn).
 
 *Built for the prediction market community. Not financial advice.*

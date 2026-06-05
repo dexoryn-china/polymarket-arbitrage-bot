@@ -5,7 +5,7 @@
 默认模拟交易（Paper Trading）。实盘下单需解锁三道安全门。
 
 > **需要帮助或获取更新版本？**  
-> **Telegram：** [t.me/dexoryn777](https://t.me/dexoryn777)  
+> **Telegram：** [t.me/dexoryn](https://t.me/dexoryn)  
 > **微信：** 扫描下方二维码添加 **DexorynWe**
 
 [English README](README.en.md)
@@ -202,7 +202,7 @@ make dashboard
 
 打开 **http://localhost:2345**。
 
-**帮助：** Telegram [@dexoryn777](https://t.me/dexoryn777)
+**帮助：** Telegram [@dexoryn](https://t.me/dexoryn)
 
 ---
 
@@ -269,11 +269,13 @@ make format
 
 **Dexoryn Labs** — Polymarket AI 交易自动化
 
-- **Telegram：** [@dexoryn777](https://t.me/dexoryn777)（最快回复）
+- **Telegram：** [@dexoryn](https://t.me/dexoryn)（最快回复）
 - **微信：** 扫描添加 **DexorynWe**
 
 <p align="center">
-  <img src="wechat.png" alt="微信二维码 — 扫描添加 DexorynWe 为好友" width="280"/>
+  <img src="dexoryn_tg.jpg" alt="Telegram 二维码 — 扫描添加 @dexoryn" height="280"/>
+  &nbsp;&nbsp;
+  <img src="dexoryn_wechat.png" alt="微信二维码 — 扫描添加 DexorynWe 为好友" height="280"/>
 </p>
 
 ---
@@ -290,6 +292,6 @@ MIT
 
 ---
 
-若本项目对您有帮助，欢迎 Star 仓库或提交 Issue/PR。有问题请联系 Telegram [@dexoryn777](https://t.me/dexoryn777) 或微信 **DexorynWe**。
+若本项目对您有帮助，欢迎 Star 仓库或提交 Issue/PR。有问题请联系 Telegram [@dexoryn](https://t.me/dexoryn) 或微信 **DexorynWe**。
 
 *为预测市场社区而建。不构成投资建议。*
