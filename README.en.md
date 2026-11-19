@@ -264,12 +264,11 @@ make format
 
 ---
 
-## Author & Contact
+## 👤 Author & Contact
 
 **Dexoryn Labs** — Polymarket AI trading automation
 
-- **Telegram:** [@dexoryn](https://t.me/dexoryn) (fastest response)
-- **WeChat:** scan to add **DexorynWe**
+📱 **Telegram:** [@dexoryn](https://t.me/dexoryn) &nbsp; · &nbsp; 🐦 **X:** [@Dexoryn](https://x.com/Dexoryn) &nbsp; · &nbsp; 🎮 **Discord:** `dexoryn_`
 
 <p align="center">
   <img src="dexoryn_tg.jpg" alt="Telegram QR code — scan to add @dexoryn" height="280"/>
