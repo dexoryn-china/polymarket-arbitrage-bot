@@ -9,6 +9,7 @@ Handles:
 
 from __future__ import annotations
 
+import inspect
 import os
 from dataclasses import dataclass, field
 from typing import Any
@@ -83,6 +84,41 @@ class TradeRecord:
 
 # ── Client ───────────────────────────────────────────────────────────
 
+def _optional_builder_config() -> Any:
+    """Build opt-in Polymarket BuilderConfig from env vars when configured."""
+    remote_url = os.environ.get("POLY_BUILDER_SIGNING_URL", "").strip()
+    b_key = os.environ.get("POLY_BUILDER_API_KEY", "").strip()
+    b_sec = os.environ.get("POLY_BUILDER_SECRET", "").strip()
+    b_pass = os.environ.get("POLY_BUILDER_PASSPHRASE", "").strip()
+
+    if not remote_url and not (b_key and b_sec and b_pass):
+        return None
+
+    try:
+        from py_builder_signing_sdk.config import BuilderConfig  # type: ignore[import-untyped]
+        from py_builder_signing_sdk.sdk_types import (  # type: ignore[import-untyped]
+            BuilderApiKeyCreds,
+            RemoteBuilderConfig,
+        )
+    except ImportError:
+        return None
+
+    if remote_url:
+        token = os.environ.get("POLY_BUILDER_SIGNING_TOKEN", "").strip() or None
+        remote_kwargs: dict[str, Any] = {"url": remote_url}
+        if token:
+            remote_kwargs["token"] = token
+        return BuilderConfig(remote_builder_config=RemoteBuilderConfig(**remote_kwargs))
+
+    return BuilderConfig(
+        local_builder_creds=BuilderApiKeyCreds(
+            key=b_key,
+            secret=b_sec,
+            passphrase=b_pass,
+        )
+    )
+
+
 class CLOBClient:
     """Async client for the Polymarket CLOB REST API."""
 
@@ -130,16 +166,23 @@ class CLOBClient:
         # SECURITY: Never log the private key
         log.info("clob.init_signing_client", chain_id=chain_id, api_key=api_key[:8] + "***")
 
-        self._signing_client = ClobClient(
-            host=self._base,
-            key=private_key,
-            chain_id=chain_id,
-            creds={
+        client_kwargs: dict[str, Any] = {
+            "host": self._base,
+            "key": private_key,
+            "chain_id": chain_id,
+            "creds": {
                 "apiKey": api_key,
                 "secret": api_secret,
                 "passphrase": api_passphrase,
             },
-        )
+        }
+        builder_cfg = _optional_builder_config()
+        if builder_cfg is not None:
+            init_params = inspect.signature(ClobClient.__init__).parameters
+            if "builder_config" in init_params:
+                client_kwargs["builder_config"] = builder_cfg
+
+        self._signing_client = ClobClient(**client_kwargs)
         return self._signing_client
 
     # ── Public read endpoints ────────────────────────────────────────
